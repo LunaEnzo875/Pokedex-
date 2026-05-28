@@ -1,0 +1,135 @@
+export default function PokemonFavoritosApp() {
+  const pokemons = [
+    {
+      id: 25,
+      nombre: 'Pikachu',
+      tipo: 'Eléctrico',
+      imagen: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png'
+    },
+    {
+      id: 6,
+      nombre: 'Charizard',
+      tipo: 'Fuego',
+      imagen: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png'
+    },
+    {
+      id: 1,
+      nombre: 'Bulbasaur',
+      tipo: 'Planta',
+      imagen: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png'
+    },
+    {
+      id: 7,
+      nombre: 'Squirtle',
+      tipo: 'Agua',
+      imagen: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png'
+    },
+    {
+      id: 94,
+      nombre: 'Gengar',
+      tipo: 'Fantasma',
+      imagen: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png'
+    }
+  ];
+
+  const [favoritos, setFavoritos] = React.useState([]);
+
+  const toggleFavorito = (pokemon) => {
+    if (favoritos.find((fav) => fav.id === pokemon.id)) {
+      setFavoritos(favoritos.filter((fav) => fav.id !== pokemon.id));
+    } else {
+      setFavoritos([...favoritos, pokemon]);
+    }
+  };
+
+  const esFavorito = (id) => {
+    return favoritos.some((fav) => fav.id === id);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-red-500 to-yellow-300 p-6 font-sans">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-5xl font-bold text-center text-white mb-3 drop-shadow-lg">
+          Pokédex Favoritos
+        </h1>
+
+        <p className="text-center text-white text-lg mb-10">
+          Elegí tus Pokémon favoritos ⭐
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          {pokemons.map((pokemon) => (
+            <div
+              key={pokemon.id}
+              className="bg-white rounded-3xl shadow-xl p-6 flex flex-col items-center hover:scale-105 transition-transform"
+            >
+              <img
+                src={pokemon.imagen}
+                alt={pokemon.nombre}
+                className="w-32 h-32"
+              />
+
+              <h2 className="text-2xl font-bold mt-3">
+                {pokemon.nombre}
+              </h2>
+
+              <p className="text-gray-500 mb-4">
+                Tipo: {pokemon.tipo}
+              </p>
+
+              <button
+                onClick={() => toggleFavorito(pokemon)}
+                className={`px-5 py-2 rounded-xl font-semibold transition-colors ${
+                  esFavorito(pokemon.id)
+                    ? 'bg-red-500 text-white hover:bg-red-600'
+                    : 'bg-yellow-300 hover:bg-yellow-400'
+                }`}
+              >
+                {esFavorito(pokemon.id)
+                  ? 'Quitar de favoritos'
+                  : 'Agregar a favoritos'}
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-white rounded-3xl shadow-2xl p-6">
+          <h2 className="text-3xl font-bold mb-6 text-center">
+            ⭐ Tus Favoritos
+          </h2>
+
+          {favoritos.length === 0 ? (
+            <p className="text-center text-gray-500">
+              Todavía no agregaste Pokémon favoritos.
+            </p>
+          ) : (
+            <div className="flex flex-wrap justify-center gap-4">
+              {favoritos.map((pokemon) => (
+                <div
+                  key={pokemon.id}
+                  className="bg-gray-100 rounded-2xl p-4 flex items-center gap-3"
+                >
+                  <img
+                    src={pokemon.imagen}
+                    alt={pokemon.nombre}
+                    className="w-16 h-16"
+                  />
+
+                  <div>
+                    <h3 className="font-bold text-lg">
+                      {pokemon.nombre}
+                    </h3>
+
+                    <p className="text-gray-500 text-sm">
+                      {pokemon.tipo}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
